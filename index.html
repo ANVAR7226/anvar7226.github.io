@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Анвар Шнейдер — Junior Front-end Developer</title>
+  <meta name="description" content="Портфолио Анвара Шнейдера — участник WorldSkills Kazakhstan 2025, freeCodeCamp, Meta Front-End Certificate">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>А</text></svg>">
+  <style>
+    :root {--primary:#6366f1;--primary-dark:#4f46e5;--accent:#10b981;--bg:#f8fafc;--card:#ffffff;--text:#1e293b;--gray:#64748b;}
+    @media (prefers-color-scheme: dark) {:root{--bg:#0f172a;--card:#1e293b;--text:#e2e8f0;--gray:#94a3b8;}}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;transition:all .3s;}
+    .container{max-width:1200px;margin:0 auto;padding:0 20px;}
+    header{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:white;text-align:center;padding:120px 20px 90px;position:relative;overflow:hidden;}
+    header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(180deg,transparent,var(--bg));}
+    .avatar{width:180px;height:180px;border-radius:50%;border:8px solid rgba(255,255,255,.25);margin-bottom:24px;object-fit:cover;box-shadow:0 20px 40px rgba(0,0,0,.4);}
+    h1{font-size:3.5rem;margin-bottom:12px;}
+    .title{font-size:1.6rem;opacity:.95;margin-bottom:20px;}
+    .badge{background:rgba(255,255,255,.2);padding:8px 18px;border-radius:50px;display:inline-block;margin:8px;backdrop-filter:blur(10px);font-size:.95rem;}
+    .lang-switch{position:absolute;top:20px;right:20px;background:rgba(255,255,255,.2);border-radius:30px;padding:8px;backdrop-filter:blur(10px);}
+    .lang-switch button{background:none;border:none;color:white;padding:10px 20px;border-radius:20px;cursor:pointer;font-weight:bold;transition:.3s;}
+    .lang-switch button.active{background:white;color:var(--primary);}
+    nav{background:var(--card);padding:20px 0;position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(0,0,0,.1);}
+    nav ul{display:flex;justify-content:center;flex-wrap:wrap;gap:40px;list-style:none;}
+    nav a{color:var(--text);text-decoration:none;font-weight:600;font-size:1.1rem;transition:.3s;}
+    nav a:hover{color:var(--primary);}
+    main{padding:80px 0;}
+    section{margin-bottom:100px;opacity:0;transform:translateY(30px);transition:all .8s;}
+    section.visible{opacity:1;transform:translateY(0);}
+    h2{text-align:center;font-size:2.8rem;margin-bottom:60px;color:var(--primary);position:relative;}
+    h2::after{content:'';width:100px;height:4px;background:var(--primary);display:block;margin:20px auto 0;border-radius:2px;}
+    .about-text{font-size:1.25rem;text-align:center;max-width:900px;margin:0 auto;line-height:1.8;}
+    .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;}
+    .skill-item{background:var(--card);padding:25px;border-radius:16px;box-shadow:0 8px 25px rgba(0,0,0,.08);text-align:center;}
+    .skill-name{font-weight:bold;font-size:1.2rem;margin-bottom:15px;}
+    .progress{height:14px;background:#e2e8f0;border-radius:7px;overflow:hidden;}
+    .progress-bar{height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));width:0;border-radius:7px;transition:width 1.8s ease-out;}
+    .project-card{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.12);transition:all .4s;max-width:500px;margin:0 auto;}
+    .project-card:hover{transform:translateY(-15px);box-shadow:0 25px 50px rgba(0,0,0,.2);}
+    .project-img{height:260px;background-size:cover;background-position:center;transition:transform .6s;}
+    .project-card:hover .project-img{transform:scale(1.08);}
+    .project-info{padding:30px;text-align:center;}
+    .project-info h3{font-size:1.6rem;margin-bottom:12px;color:var(--primary);}
+    .project-links{display:flex;gap:15px;justify-content:center;margin-top:20px;}
+    .btn{padding:11px 24px;border-radius:50px;font-weight:bold;text-decoration:none;transition:all .3s;font-size:1rem;}
+    .btn-github{background:#333;color:white;}
+    .btn-github:hover{background:#111;}
+    .btn-live{background:var(--primary);color:white;}
+    .btn-live:hover{background:var(--primary-dark);}
+    .certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;}
+    .cert-card{background:var(--card);padding:20px;border-radius:16px;text-align:center;box-shadow:0 8px 25px rgba(0,0,0,.1);transition:all .3s;}
+    .cert-card:hover{transform:translateY(-10px);}
+    .cert-card img{width:100%;height:200px;object-fit:contain;border-radius:12px;background:white;padding:12px;box-shadow:0 6px 20px rgba(0,0,0,.12);}
+    .contact-info{text-align:center;font-size:1.4rem;background:var(--card);padding:50px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.1);}
+    .contact-info a{color:var(--primary);text-decoration:none;font-weight:bold;}
+    .btn-resume{display:inline-block;margin-top:25px;padding:14px 36px;background:var(--primary);color:white;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 8px 25px rgba(99,102,241,.4);transition:all .3s;}
+    .btn-resume:hover{background:var(--primary-dark);transform:translateY(-3px);}
+    .coming-soon{color:var(--gray);font-style:italic;}
+    footer{background:#1e293b;color:white;text-align:center;padding:50px 20px;margin-top:120px;}
+    [data-lang]{display:none;}
+    [data-lang="ru"]{display:block;}
+    html[lang="kz"] [data-lang="kz"]{display:block;}
+    html[lang="kz"] [data-lang="ru"]{display:none;}
+    @media (max-width:768px){h1{font-size:2.8rem;}.avatar{width:150px;height:150px;}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <img src="https://cdn.discordapp.com/attachments/1222136299427856495/1443683459490123940/9558dbe9a2c1805648a9ac9dd10562daa96ec2dfa61493bb24910b77aeda2596.jpg?ex=6929f67f&is=6928a4ff&hm=4e8fa7a17168ff7537d5885edea0ca5e07cd31dc84804e1319d753cbd591726e&" alt="Анвар Шнейдер" class="avatar">
+      <h1>Анвар Шнейдер</h1>
+      <p class="title">Junior Front-end Developer</p>
+      <div class="badge">WorldSkills Kazakhstan 2025</div>
+      <div class="badge">freeCodeCamp 600+ ч</div>
+      <div class="badge">Meta Front-End Certificate</div>
+      <div class="lang-switch">
+        <button onclick="switchLang('ru')" class="active" id="btn-ru">RU</button>
+        <button onclick="switchLang('kz')" id="btn-kz">KZ</button>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="container">
+      <ul>
+        <li><a href="#about" data-lang="ru">О себе</a><a href="#about" data-lang="kz">Өзі туралы</a></li>
+        <li><a href="#skills" data-lang="ru">Навыки</a><a href="#skills" data-lang="kz">Дағдылар</a></li>
+        <li><a href="#projects" data-lang="ru">Проект</a><a href="#projects" data-lang="kz">Жоба</a></li>
+        <li><a href="#certs" data-lang="ru">Сертификаты</a><a href="#certs" data-lang="kz">Сертификаттар</a></li>
+        <li><a href="#contact" data-lang="ru">Контакты</a><a href="#contact" data-lang="kz">Байланыс</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <section id="about">
+      <h2 data-lang="ru">О себе</h2><h2 data-lang="kz">Өзі туралы</h2>
+      <p class="about-text" data-lang="ru">
+        Привет! Я — Анвар Шнейдер, junior фронтенд-разработчик из Казахстана.<br>
+        <strong>Участник WorldSkills Kazakhstan 2025</strong> по компетенции «Веб-технологии».<br>
+        Прошёл freeCodeCamp (600+ часов), Meta Front-End Professional Certificate.<br><br>
+        Готов приступить к работе немедленно!
+      </p>
+      <p class="about-text" data-lang="kz">
+        Сәлем! Мен — Анвар Шнейдер, Қазақстаннан шыққан junior фронтенд-әзірлеуші.<br>
+        <strong>WorldSkills Kazakhstan 2025</strong> қатысушысымын.<br>
+        freeCodeCamp (600+ сағат) және Meta Front-End сертификаттарын алдым.<br><br>
+        Дереу жұмысқа кірісуге дайынмын!
+      </p>
+    </section>
+
+    <section id="skills">
+      <h2 data-lang="ru">Навыки</h2><h2 data-lang="kz">Дағдылар</h2>
+      <div class="skills-grid">
+        <div class="skill-item"><div class="skill-name">HTML & CSS</div><div class="progress"><div class="progress-bar" style="width:93%"></div></div></div>
+        <div class="skill-item"><div class="skill-name">JavaScript (ES6+)</div><div class="progress"><div class="progress-bar" style="width:82%"></div></div></div>
+        <div class="skill-item"><div class="skill-name">React.js</div><div class="progress"><div class="progress-bar" style="width:72%"></div></div></div>
+        <div class="skill-item"><div class="skill-name">Git & GitHub</div><div class="progress"><div class="progress-bar" style="width:90%"></div></div></div>
+        <div class="skill-item"><div class="skill-name">Figma</div><div class="progress"><div class="progress-bar" style="width:85%"></div></div></div>
+        <div class="skill-item"><div class="skill-name">Адаптивная вёрстка</div><div class="progress"><div class="progress-bar" style="width:92%"></div></div></div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 data-lang="ru">Проект</h2><h2 data-lang="kz">Жоба</h2>
+      
+      <div style="display:flex;justify-content:center;">
+        <div class="project-card">
+          <div class="project-img" style="background-image:url('https://cdn.discordapp.com/attachments/1222136299427856495/1443684589255135463/images.jfif?ex=6929f78c&is=6928a60c&hm=bf907b73b07e46c69d027dd84ab0fb3ddee2330af08eea9f5139cb61f978b733&')"></div>
+          <div class="project-info">
+            <h3 data-lang="ru">Личное портфолио</h3>
+            <h3 data-lang="kz">Жеке портфолио</h3>
+            <p data-lang="ru" style="margin:15px 0;font-size:1.1rem;">
+              Современное адаптивное портфолио с поддержкой двух языков, тёмной темой, плавными анимациями и чистым кодом без фреймворков.
+            </p>
+            <p data-lang="kz" style="display:none;margin:15px 0;font-size:1.1rem;">
+              Екі тілді, қараңғы тақырыпты және фреймворксіз таза кодты қолдайтын заманауи бейімделген портфолио.
+            </p>
+            <div class="project-links">
+              <a href="https://github.com/фANVAR7226/anvar7226.github.io" target="_blank" class="btn btn-github">GitHub</a>
+              <a href="#" class="btn btn-live" onclick="alert('Ты уже здесь!')">Live Demo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="coming-soon" style="text-align:center;margin-top:50px;" data-lang="ru">
+        Активно работаю над проектами на React — скоро добавлю
+      </p>
+      <p class="coming-soon" style="text-align:center;margin-top:50px;display:none;" data-lang="kz">
+        React-та жаңа жобалармен айналысып жатырмын — жақын арада қосамын
+      </p>
+    </section>
+
+    <!-- ТВОИ НАСТОЯЩИЕ СЕРТИФИКАТЫ — только те, что ты прислал -->
+    <section id="certs">
+      <h2 data-lang="ru">Сертификаты и достижения</h2><h2 data-lang="kz">Сертификаттар мен жетістіктер</h2>
+      <div class="certs-grid">
+
+        <div class="cert-card">
+          <a href="https://cdn.discordapp.com/attachments/1222136299427856495/1443681271011082424/image.png?ex=6929f475&is=6928a2f5&hm=cefabea30414d878ac7bf7f4f49396f5b70a84e4f906a0e0a9c48e29ab44338a&" target="_blank">
+            <img src="https://cdn.discordapp.com/attachments/1222136299427856495/1443681271011082424/image.png?ex=6929f475&is=6928a2f5&hm=cefabea30414d878ac7bf7f4f49396f5b70a84e4f906a0e0a9c48e29ab44338a&" alt="freeCodeCamp Responsive Web Design">
+          </a>
+          <p><strong>freeCodeCamp</strong><br>Responsive Web Design</p>
+        </div>
+
+        <div class="cert-card">
+          <a href="https://cdn.discordapp.com/attachments/1222136299427856495/1443681663157801051/image.png?ex=6929f4d2&is=6928a352&hm=11d75df7774e275591bcba24602ace84a058ba0bb29023b0bd9aa4bba0a0ab41&" target="_blank">
+            <img src="https://cdn.discordapp.com/attachments/1222136299427856495/1443681663157801051/image.png?ex=6929f4d2&is=6928a352&hm=11d75df7774e275591bcba24602ace84a058ba0bb29023b0bd9aa4bba0a0ab41&" alt="Meta Front-End Developer">
+          </a>
+          <p><strong>Meta (Coursera)</strong><br>Front-End Developer Professional</p>
+        </div>
+
+        <div class="cert-card">
+          <a href="https://cdn.discordapp.com/attachments/1222136299427856495/1443681758943121471/image.png?ex=6929f4e9&is=6928a369&hm=23886e2e1aa9318d8c564629f020e326c25ca6e14f7710fa511f518922804175&" target="_blank">
+            <img src="https://cdn.discordapp.com/attachments/1222136299427856495/1443681758943121471/image.png?ex=6929f4e9&is=6928a369&hm=23886e2e1aa9318d8c564629f020e326c25ca6e14f7710fa511f518922804175&" alt="HackerRank JavaScript">
+          </a>
+          <p><strong>HackerRank</strong><br>JavaScript Intermediate</p>
+        </div>
+
+        <div class="cert-card">
+          <a href="https://cdn.discordapp.com/attachments/1222136299427856495/1443681876337361048/image.png?ex=6929f505&is=6928a385&hm=25c1c91c2b3aa379bd3e2f394c4b3d7490f7607f76bb024c53581477eec1e897&" target="_blank">
+            <img src="https://cdn.discordapp.com/attachments/1222136299427856495/1443681876337361048/image.png?ex=6929f505&is=6928a385&hm=25c1c91c2b3aa379bd3e2f394c4b3d7490f7607f76bb024c53581477eec1e897&" alt="Google IT Support">
+          </a>
+          <p><strong>Google (Coursera)</strong><br>IT Support Professional</p>
+        </div>
+
+        <div class="cert-card">
+          <a href="https://cdn.discordapp.com/attachments/1222136299427856495/1443681934361235547/image.png?ex=6929f513&is=6928a393&hm=91c777e3341b75415596e83fe11b96e68efbfae05002e40e39e56186ee56be55&" target="_blank">
+            <img src="https://cdn.discordapp.com/attachments/1222136299427856495/1443681934361235547/image.png?ex=6929f513&is=6928a393&hm=91c777e3341b75415596e83fe11b96e68efbfae05002e40e39e56186ee56be55&" alt="WorldSkills Kazakhstan 2025">
+          </a>
+          <p><strong>WorldSkills Kazakhstan 2025</strong><br>Веб-технологии</p>
+        </div>
+
+        <div class="cert-card">
+          <a href="https://cdn.discordapp.com/attachments/1222136299427856495/1443681985829797898/image.png?ex=6929f51f&is=6928a39f&hm=4449ab2c7e14b6c20827e7690673cde1e5e9782ad867da49c7c58d318ad19ebc&" target="_blank">
+            <img src="https://cdn.discordapp.com/attachments/1222136299427856495/1443681985829797898/image.png?ex=6929f51f&is=6928a39f&hm=4449ab2c7e14b6c20827e7690673cde1e5e9782ad867da49c7c58d318ad19ebc&" alt="freeCodeCamp JavaScript Algorithms">
+          </a>
+          <p><strong>freeCodeCamp</strong><br>JavaScript Algorithms & Data Structures</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 data-lang="ru">Контакты</h2><h2 data-lang="kz">Байланыс</h2>
+      <div class="contact-info">
+        <p>Email: <a href="mailto:anvarsnejder743@gmail.com">anvarsnejder743@gmail.com</a></p>
+        <p>Telegram: <a href="https://t.me/anvar7226" target="_blank">@anvar7226</a></p>
+        <p>GitHub: <a href="https://github.com/ANVAR7226" target="_blank">github.com/ANVAR7226</a></p>
+        <p>Телефон: <a href="tel:+77085148014">+7 708 514 8014</a></p>
+        <br>
+        <a href="#" class="btn-resume">Скачать резюме (PDF) — скоро добавлю</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer><p>©️ 2025 Анвар Шнейдер. Все права защищены.</p></footer>
+
+  <script>
+    function switchLang(l){
+      document.documentElement.lang=l;
+      localStorage.setItem('lang',l);
+      document.getElementById('btn-ru').classList.toggle('active',l==='ru');
+      document.getElementById('btn-kz').classList.toggle('active',l==='kz');
+    }
+    const savedLang=localStorage.getItem('lang')||'ru'; switchLang(savedLang);
+
+    const observer=new IntersectionObserver(e=>e.forEach(en=>en.isIntersecting&&en.target.classList.add('visible')),{threshold:0.1});
+    document.querySelectorAll('section').forEach(s=>observer.observe(s));
+
+    setTimeout(()=>{document.querySelectorAll('.progress-bar').forEach(b=>{let w=b.style.width;b.style.width='0%';setTimeout(()=>b.style.width=w,300);});},600);
+  </script>
+</body>
+</html>
